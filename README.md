@@ -29,6 +29,22 @@ tensor.
 gcc -O3 -march=native -mavx2 -mbmi2 -mfma -ffp-contract=off -fopenmp zerocopy_moe.c -lm -o zerocopy_moe
 ```
 
+## Verified here (WSL Ubuntu, 2 cores, gcc 13.3)
+
+The file builds and runs with the command above:
+
+```
+[#7 ZeroCopy-MoE 8x8MiB=64MiB] T0_Pinned=16MiB (25%) | Top2_Match=2/2 EXACT (#5,#2)
+| RawAll8=10.15 ms vs ZeroCopyMoE=13.95 ms (0.73x speedup!)
+```
+
+So the Top-2 routing is exact, but **the speedup does not reproduce on this
+machine**: the zero-copy path is slower (0.73x). The reported 2.20-3.56x came
+from the 8-core Linux run, and the configuration printed here (64 MiB of
+weights, 16 MiB pinned) is not the one quoted in the report (256 MiB ->
+185.5 MiB), so the two are not directly comparable. `max|dy|` is not printed by
+this program, so it cannot be checked here.
+
 ## License
 
 MIT.
