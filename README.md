@@ -45,13 +45,12 @@ weights, 16 MiB pinned) is not the one quoted in the report (256 MiB ->
 185.5 MiB), so the two are not directly comparable. `max|dy|` is not printed by
 this program, so it cannot be checked here.
 
-Re-measured with repeats (the program takes a single sample with no warm-up,
-so a repeat is the only way to see the spread). 10 runs, 2 threads:
-`0.39 0.49 0.52 0.52 0.52 0.57 0.61 0.64 0.83 1.20` (median ~0.55x);
-5 runs, 1 thread: `0.72 0.93 1.12 1.15 1.17` (median ~1.15x). So 0.73x is not
-a stable figure either: on 2 cores the ratio is dominated by scheduling noise
-and sits around or below 1x. The reported 2.2-3.56x is not reproduced, and a
-single printed ratio from this program should not be trusted.
+Re-measured with a warm-up and best-of-5 inside the program (the original took
+one cold sample). 5 runs, 2 threads: `1.03 0.87 0.93 0.85 1.08` (median ~0.93x);
+3 runs, 1 thread: `1.19 0.94 0.91`. So the zero-copy path is at best at parity
+with the raw path on 2 cores, usually slightly slower; it is **not**
+consistently faster, and the reported 2.2-3.56x is not reproduced. The earlier
+single-sample spread (0.39x-1.20x) was mostly cold-start noise.
 
 ## License
 
